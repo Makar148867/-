@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Макар | Full Stack Developer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+            font-family: 'Inter', sans-serif;
+            padding: 1.5rem;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 50%, rgba(37, 99, 235, 0.08) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(139, 92, 246, 0.08) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .card {
+            max-width: 1100px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.98);
+            border-radius: 2rem;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.2);
+            overflow: hidden;
+            position: relative;
+            z-index: 1;
+            animation: fadeInUp 0.6s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+        }
+
+        /* левая панель */
+        .left {
+            background: #ffffff;
+            padding: 2rem 2rem;
+            border-right: 1px solid #eef2ff;
+            transition: all 0.3s ease;
+        }
+
+        /* увеличенный блок с фото */
+        .photo-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 1.8rem;
+            animation: slideInLeft 0.5s ease-out 0.1s both;
+        }
+
+        .photo-placeholder {
+            width: 160px;
+            height: 160px;
+            background: linear-gradient(135deg, #e2e8f0, #cbd5e1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.15);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            overflow: hidden;
+            position: relative;
+            border: 4px solid white;
+            outline: 3px solid #e2e8f0;
+            margin-bottom: 1rem;
+        }
+
+        .photo-placeholder:hover {
+            transform: scale(1.02);
+            box-shadow: 0 18px 32px rgba(37, 99, 235, 0.25);
+            outline-color: #2563eb;
+        }
+
+        .photo-placeholder i {
+            font-size: 3.8rem;
+            color: #64748b;
+            transition: all 0.2s;
+        }
+
+        .photo-placeholder:hover i {
+            color: #2563eb;
+            transform: scale(1.05);
+        }
+
+        /* скрытый input для загрузки фото */
+        #photo-upload {
+            display: none;
+        }
+
+        .preview-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: none;
+        }
+
+        .photo-placeholder.has-photo .preview-image {
+            display: block;
+        }
+
+        .photo-placeholder.has-photo i {
+            display: none;
+        }
+
+        .upload-hint {
+            font-size: 0.7rem;
+            color: #6c757d;
+            margin-top: 0.3rem;
+            text-align: center;
+            background: #f8fafc;
+            padding: 0.2rem 0.8rem;
+            border-radius: 30px;
+            display: inline-block;
+        }
+
+        .name {
+            text-align: center;
+            margin-top: 0.3rem;
+        }
+
+        .name h2 {
+            font-size: 2rem;
+            font-weight: 800;
+            background: linear-gradient(120deg, #0f172a, #2d3a6e);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: -0.02em;
+        }
+
+        .name h2 span {
+            font-weight: 500;
+            background: none;
+            color: #4b5563;
+            font-size: 1rem;
+            display: block;
+            margin-top: 0.2rem;
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .badge-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.7rem;
+            margin: 1.2rem 0 1.5rem 0;
+            justify-content: center;
+            animation: fadeIn 0.5s ease-out 0.2s both;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .badge {
+            background: #f1f5f9;
+            padding: 0.4rem 1.1rem;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s ease;
+            cursor: default;
+        }
+
+        .badge:hover {
+            transform: translateY(-2px);
+            background: #e6edf8;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .badge i {
+            color: #2563eb;
+            font-size: 0.75rem;
+        }
+
+        .highlight {
+            background: #eef2ff;
+            color: #1e40af;
+            border: 1px solid #c7d2fe;
+        }
+
+        .desc {
+            margin: 1.2rem 0;
+            animation: fadeIn 0.5s ease-out 0.3s both;
+            text-align: center;
+        }
+
+        .desc p {
+            font-size: 0.88rem;
+            line-height: 1.55;
+            color: #334155;
+            margin-bottom: 0.8rem;
+            text-align: left;
+        }
+
+        .stats {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.7rem;
+            margin-top: 1.2rem;
+            justify-content: center;
+            animation: fadeInUp 0.5s ease-out 0.4s both;
+        }
+
+        .stat {
+            background: #f8fafc;
+            border-radius: 30px;
+            padding: 0.4rem 1rem;
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: #0f3b7a;
+            border: 1px solid #e2e8f0;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s ease;
+        }
+
+        .stat:hover {
+            transform: scale(1.02);
+            background: #eef2ff;
+            border-color: #b9c8f0;
+        }
+
+        /* правая панель */
+        .right {
+            background: #fefefe;
+            padding: 2rem 2rem;
+        }
+
+        .section {
+            margin-bottom: 1.8rem;
+            animation: fadeInRight 0.5s ease-out 0.2s both;
+        }
+
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .section h3 {
+            font-size: 1.35rem;
+            font-weight: 700;
+            margin-bottom: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-left: 4px solid #2563eb;
+            padding-left: 0.9rem;
+            color: #0f172a;
+        }
+
+        .section h3 i {
+            color: #2563eb;
+            font-size: 1.2rem;
+        }
+
+        .services {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+
+        .service-item {
+            background: #ffffff;
+            border-radius: 1rem;
+            padding: 1rem 0.9rem;
+            border: 1px solid #eef2ff;
+            transition: all 0.25s ease;
+            cursor: default;
+            animation: fadeScale 0.4s ease-out backwards;
+        }
+
+        .service-item:nth-child(1) { animation-delay: 0.1s; }
+        .service-item:nth-child(2) { animation-delay: 0.2s; }
+        .service-item:nth-child(3) { animation-delay: 0.3s; }
+        .service-item:nth-child(4) { animation-delay: 0.4s; }
+
+        @keyframes fadeScale {
+            from {
+                opacity: 0;
+                transform: scale(0.96);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .service-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 20px -10px rgba(37, 99, 235, 0.2);
+            border-color: #b9d0f8;
+            background: #fefefe;
+        }
+
+        .service-item i {
+            font-size: 1.3rem;
+            color: #2563eb;
+            margin-bottom: 0.5rem;
+            display: inline-block;
+            transition: transform 0.2s;
+        }
+
+        .service-item:hover i {
+            transform: scale(1.05);
+        }
+
+        .service-item h4 {
+            font-size: 0.95rem;
+            font-weight: 700;
+            margin-bottom: 0.3rem;
+            color: #1e293b;
+        }
+
+        .service-item p {
+            font-size: 0.72rem;
+            color: #475569;
+            line-height: 1.4;
+        }
+
+        /* информационный блок */
+        .info-block {
+            background: linear-gradient(135deg, #fef9e8 0%, #fff7e6 100%);
+            border-radius: 1rem;
+            padding: 1rem 1.2rem;
+            margin-top: 0.8rem;
+            border-left: 4px solid #eab308;
+            transition: all 0.2s;
+            animation: fadeInUp 0.5s ease-out 0.5s both;
+        }
+
+        .info-block p {
+            font-size: 0.82rem;
+            line-height: 1.5;
+            color: #92400e;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .info-block p i {
+            margin-top: 2px;
+            color: #d97706;
+            font-size: 0.85rem;
+        }
+
+        .info-block .contact-line {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 0.6rem;
+            padding-top: 0.5rem;
+            border-top: 1px dashed #fed7aa;
+        }
+
+        .contact-line span {
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: #b45309;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        footer {
+            background: #fafcff;
+            padding: 0.9rem;
+            text-align: center;
+            font-size: 0.68rem;
+            color: #5b6e8c;
+            border-top: 1px solid #ecf3fa;
+            transition: all 0.2s;
+            animation: fadeIn 0.5s ease-out 0.6s both;
+        }
+
+        @media (max-width: 750px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+            .left {
+                border-right: none;
+                border-bottom: 1px solid #edf2f7;
+            }
+            body {
+                padding: 1rem;
+            }
+            .services {
+                grid-template-columns: 1fr;
+            }
+            .name h2 {
+                font-size: 1.6rem;
+            }
+            .photo-placeholder {
+                width: 130px;
+                height: 130px;
+            }
+            .photo-placeholder i {
+                font-size: 3rem;
+            }
+        }
+
+        .card:hover {
+            box-shadow: 0 30px 55px -15px rgba(0, 0, 0, 0.4);
+            transition: box-shadow 0.4s ease;
+        }
+    </style>
+</head>
+<body>
+<div class="card">
+    <div class="grid">
+        <!-- левая часть: увеличенное фото + информация -->
+        <div class="left">
+            <div class="photo-section">
+                <label for="photo-upload" class="photo-placeholder" id="photoLabel">
+                    <i class="fas fa-camera"></i>
+                    <img class="preview-image" id="photoPreview" alt="Фото">
+                </label>
+                <input type="file" id="photo-upload" accept="image/jpeg,image/png,image/jpg">
+                <div class="upload-hint">
+                    <i class="fas fa-plus-circle"></i> нажмите, чтобы загрузить фото
+                </div>
+                <div class="name">
+                    <h2>Макар <span>Full Stack Developer</span></h2>
+                </div>
+            </div>
+            <div class="badge-row">
+                <span class="badge"><i class="fas fa-calendar-alt"></i> 28 лет</span>
+                <span class="badge"><i class="fas fa-map-marker-alt"></i> Ливны</span>
+                <span class="badge highlight"><i class="fas fa-laptop-code"></i> Full Stack</span>
+            </div>
+            <div class="desc">
+                <p><strong>Веб-разработчик</strong> с фокусом на метрики и превосходство результатов. Разработал <strong>более 25 фич в год</strong> для Flexco Inc. Сократил время разработки на <strong>12%</strong> и затраты на <strong>15%</strong>. Показатели UX выросли на <strong>50%</strong>.</p>
+                <p>🏆 Лауреат <strong>Webby 2015</strong> в номинации «Лучшая навигация и структура». Создаю веб-приложения мирового уровня.</p>
+            </div>
+            <div class="stats">
+                <span class="stat"><i class="fas fa-chart-line"></i> +50% UX</span>
+                <span class="stat"><i class="fas fa-clock"></i> -12% времени</span>
+                <span class="stat"><i class="fas fa-coins"></i> -15% затрат</span>
+                <span class="stat"><i class="fas fa-trophy"></i> Webby 2015</span>
+            </div>
+        </div>
+
+        <!-- правая часть: услуги + информационный блок -->
+        <div class="right">
+            <div class="section">
+                <h3><i class="fas fa-cog fa-spin" style="--fa-animation-duration: 3s;"></i> мои услуги</h3>
+                <div class="services">
+                    <div class="service-item">
+                        <i class="fas fa-laptop-code"></i>
+                        <h4>Разработка</h4>
+                        <p>Индивидуальные решения под ваши задачи</p>
+                    </div>
+                    <div class="service-item">
+                        <i class="fas fa-chart-line"></i>
+                        <h4>SEO-оптимизация</h4>
+                        <p>Аудит сайта, мета-теги, технический апгрейд</p>
+                    </div>
+                    <div class="service-item">
+                        <i class="fas fa-database"></i>
+                        <h4>Базы данных</h4>
+                        <p>Проектирование, оптимизация SQL/NoSQL</p>
+                    </div>
+                    <div class="service-item">
+                        <i class="fas fa-shield-alt"></i>
+                        <h4>Безопасность данных</h4>
+                        <p>Шифрование, аутентификация, защита</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-block">
+                <p><i class="fas fa-rocket"></i> <strong>🔥 Текущий проект:</strong> Разработка high-load платформы для аналитики трафика (50k+ RPS)</p>
+                <p><i class="fas fa-code-branch"></i> <strong>⚡ Open source:</strong> Автор библиотеки "fast-validate" — 1.2k звезд на GitHub</p>
+                <div class="contact-line">
+                    <span><i class="fab fa-telegram"></i> @makarv</span>
+                    <span><i class="fab fa-github"></i> makar-dev</span>
+                    <span><i class="fas fa-envelope"></i> makar@web.dev</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <footer>
+        <i class="fas fa-code"></i> Макар · full stack разработчик · открыт для сотрудничества
+    </footer>
+</div>
+
+<script>
+    // функционал загрузки фотографии
+    const photoUpload = document.getElementById('photo-upload');
+    const photoLabel = document.getElementById('photoLabel');
+    const photoPreview = document.getElementById('photoPreview');
+
+    photoUpload.addEventListener('change', function(e) {
+        const file = e.target.files[0];
+        if (file && (file.type === 'image/jpeg' || file.type === 'image/png' || file.type === 'image/jpg')) {
+            const reader = new FileReader();
+            reader.onload = function(event) {
+                photoPreview.src = event.target.result;
+                photoLabel.classList.add('has-photo');
+            };
+            reader.readAsDataURL(file);
+        } else {
+            alert('Пожалуйста, выберите изображение в формате JPEG или PNG');
+        }
+    });
+</script>
+</body>
+</html>
